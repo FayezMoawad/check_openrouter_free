@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page: #edf3f0;
+  --surface: #ffffff;
+  --ink: #12352d;
+  --muted: #4d6a62;
+  --line: #cddbd5;
+  --spent: #c3d3cc;
+  --left: #d98e04;
+  --action: #0f6b55;
+  --on-action: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f2a24;
+  --surface: #163730;
+  --ink: #e6f1ec;
+  --muted: #a0bdb3;
+  --line: #2b5046;
+  --spent: #315a4f;
+  --left: #f3b33d;
+  --action: #7fd6bb;
+  --on-action: #0f2a24;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-spent: var(--spent);
+  --color-left: var(--left);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --font-sans: var(--font-alexandria), system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .control {
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    margin: 0;
+    height: 100dvh;
+    max-height: none;
+    width: min(30rem, 100vw);
+    max-width: none;
+  }
+
+  .drawer[open] {
+    animation: drawer-in 180ms ease-out;
+  }
+
+  .drawer::backdrop {
+    background: rgb(8 28 23 / 0.55);
+  }
+}
+
+/* The drawer sits on the left, the inline end in Arabic. */
+@keyframes drawer-in {
+  from {
+    transform: translateX(-2rem);
+    opacity: 0;
+  }
+}
